@@ -1,0 +1,18 @@
+Python 3.12.14 Windows | trace replay, no Redis server
+Source hashes match the original simulation.
+Seed 101 | abrupt | 120,000 requests | 5,000 slots | trace SHA-256
+8fa4a4aed3c75ed62e198ae1f8a0fa672b4e9cbcc37340d2bdfb2d8d21dfa7b4
+arc         70729 measured hits   2974 early misses   SHA-256 OK
+lru         66457 measured hits   3433 early misses   SHA-256 OK
+lfu         69991 measured hits   3054 early misses   SHA-256 OK
+random      62668 measured hits   3823 early misses   SHA-256 OK
+fixed       68543 measured hits   3197 early misses   SHA-256 OK
+monitor     68543 measured hits   3197 early misses   SHA-256 OK
+weight      68519 measured hits   3212 early misses   SHA-256 OK
+decay       67779 measured hits   3324 early misses   SHA-256 OK
+full        67768 measured hits   3328 early misses   SHA-256 OK
+Request 59000: turnover 0.5185   alarm False
+Request 60000: turnover 0.6207   alarm True
+Request 61000: turnover 1.0000   alarm True
+Request 62000: turnover 0.3333   alarm False
+All 10 paired differences verified. Mean: 56.7

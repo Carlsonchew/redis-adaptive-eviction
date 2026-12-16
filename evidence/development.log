@@ -1,0 +1,32 @@
+{'utc': '2026-12-16T14:35:46.543218+00:00', 'python': '3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]', 'system': 'Windows-10-10.0.26300-SP0', 'cpu': 'Intel64 Family 6 Model 165 Stepping 2, GenuineIntel', 'workers': 6, 'source': {'simulate.py': 'd59cc913dc69f7867e0fd575af80fa93ae0fd2bd8fe3f2d9d467d7084b48d637', 'policies.py': '974435b143ae60897802e52538a605af39826092a50b30624b871f3a100ac92f'}}
+gradual-1.json : 9 policies/configurations, 9 completed, elapsed 5.4s
+partial-1.json : 9 policies/configurations, 18 completed, elapsed 5.7s
+stable-1.json : 9 policies/configurations, 27 completed, elapsed 5.8s
+burst-1.json : 9 policies/configurations, 36 completed, elapsed 5.9s
+scan-1.json : 9 policies/configurations, 45 completed, elapsed 6.3s
+reverse-1.json : 9 policies/configurations, 54 completed, elapsed 11.0s
+offset-1.json : 9 policies/configurations, 63 completed, elapsed 11.0s
+mixed-1.json : 9 policies/configurations, 72 completed, elapsed 11.6s
+stable-2.json : 9 policies/configurations, 81 completed, elapsed 18.0s
+burst-2.json : 9 policies/configurations, 90 completed, elapsed 19.0s
+scan-2.json : 9 policies/configurations, 99 completed, elapsed 19.0s
+uniform-1.json : 9 policies/configurations, 108 completed, elapsed 24.8s
+partial-2.json : 9 policies/configurations, 117 completed, elapsed 26.8s
+gradual-2.json : 9 policies/configurations, 126 completed, elapsed 28.3s
+mixed-2.json : 9 policies/configurations, 135 completed, elapsed 29.0s
+reverse-2.json : 9 policies/configurations, 144 completed, elapsed 35.6s
+offset-2.json : 9 policies/configurations, 153 completed, elapsed 37.0s
+abrupt-1.json : 46 policies/configurations, 199 completed, elapsed 39.1s
+stable-3.json : 9 policies/configurations, 208 completed, elapsed 42.3s
+scan-3.json : 9 policies/configurations, 217 completed, elapsed 43.8s
+uniform-2.json : 9 policies/configurations, 226 completed, elapsed 45.0s
+burst-3.json : 9 policies/configurations, 235 completed, elapsed 45.3s
+abrupt-2.json : 46 policies/configurations, 281 completed, elapsed 46.0s
+partial-3.json : 9 policies/configurations, 290 completed, elapsed 48.0s
+gradual-3.json : 9 policies/configurations, 299 completed, elapsed 49.4s
+mixed-3.json : 9 policies/configurations, 308 completed, elapsed 51.1s
+reverse-3.json : 9 policies/configurations, 317 completed, elapsed 51.8s
+offset-3.json : 9 policies/configurations, 326 completed, elapsed 53.3s
+uniform-3.json : 9 policies/configurations, 335 completed, elapsed 59.2s
+abrupt-3.json : 46 policies/configurations, 381 completed, elapsed 61.2s
+TRACE REPLAY COMPLETE 381 runs 45720000 requests

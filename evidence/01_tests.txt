@@ -1,0 +1,20 @@
+test_binary_payload (test_live.Protocol.test_binary_payload) ... ok
+test_client_write_order (test_live.Protocol.test_client_write_order) ... ok
+test_replies (test_live.Protocol.test_replies) ... ok
+test_arc_ghost_feedback (test_replay.Checks.test_arc_ghost_feedback) ... ok
+test_arc_invariants (test_replay.Checks.test_arc_invariants) ... ok
+test_eager_vs_lazy (test_replay.Checks.test_eager_vs_lazy) ... ok
+test_eligibility_and_threshold (test_replay.Checks.test_eligibility_and_threshold) ... ok
+test_failed_write_keeps_metadata (test_replay.Checks.test_failed_write_keeps_metadata) ... ok
+test_lru_lfu (test_replay.Checks.test_lru_lfu) ... ok
+test_neutral_monitor (test_replay.Checks.test_neutral_monitor) ... ok
+test_no_future_leakage (test_replay.Checks.test_no_future_leakage) ... ok
+test_policy_capacity (test_replay.Checks.test_policy_capacity) ... ok
+test_recovery_censoring_and_bootstrap (test_replay.Checks.test_recovery_censoring_and_bootstrap) ... ok
+test_trace_shapes (test_replay.Checks.test_trace_shapes) ... ok
+test_window_timing (test_replay.Checks.test_window_timing) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 5.687s
+
+OK

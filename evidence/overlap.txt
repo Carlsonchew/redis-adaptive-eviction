@@ -1,0 +1,4 @@
+55001 60000 mean extra misses 14.8 mean Jaccard 0.95012
+60001 65000 mean extra misses 24.7 mean Jaccard 0.91523
+65001 70000 mean extra misses 32.0 mean Jaccard 0.90016
+All 20 hit-sequence digests verified.

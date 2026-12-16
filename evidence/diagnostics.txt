@@ -1,0 +1,17 @@
+Exploratory only | identical state through request 60,000
+Seed 101 prior alarms 4 matched delta 14
+Seed 102 prior alarms 0 matched delta 8
+Seed 103 prior alarms 0 matched delta 1
+Seed 104 prior alarms 1 matched delta 21
+Seed 105 prior alarms 0 matched delta 20
+Seed 106 prior alarms 1 matched delta 11
+Seed 107 prior alarms 0 matched delta 29
+Seed 108 prior alarms 2 matched delta -2
+Seed 109 prior alarms 0 matched delta 38
+Seed 110 prior alarms 1 matched delta 21
+Alarm at 60000: 2 of 10
+fixed 3259.9
+weight 3262.9
+decay 3267.2
+full 3276
+delta 16.1

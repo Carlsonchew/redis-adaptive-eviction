@@ -1,0 +1,23 @@
+TRACE REPLAY | SHA-256 verified for 100 traces | 1270 runs
+Primary: 5,000 keys | first 10,000 requests after abrupt shift
+Seed     Fixed     WSA-HCE     Difference (misses)
+ 101      3197        3328         +131
+ 102      3183        3191           +8
+ 103      3337        3338           +1
+ 104      3278        3415         +137
+ 105      3321        3341          +20
+ 106      3248        3279          +31
+ 107      3242        3271          +29
+ 108      3334        3411          +77
+ 109      3222        3260          +38
+ 110      3237        3332          +95
+Mean full minus fixed: +56.70 misses | paired bootstrap 95% CI [28.90, 86.90]
+arc        hit  70.625%   early misses  3046.4  recovered 10/10
+decay      hit  67.995%   early misses  3306.9  recovered 10/10
+fixed      hit  68.524%   early misses  3259.9  recovered 10/10
+full       hit  67.983%   early misses  3316.6  recovered 10/10
+lfu        hit  69.899%   early misses  3119.3  recovered 10/10
+lru        hit  66.416%   early misses  3494.7  recovered 10/10
+monitor    hit  68.524%   early misses  3259.9  recovered 10/10
+random     hit  62.571%   early misses  3872.3  recovered 0/10
+weight     hit  68.523%   early misses  3264.6  recovered 10/10
