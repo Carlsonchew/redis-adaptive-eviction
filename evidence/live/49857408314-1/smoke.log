@@ -1,0 +1,7 @@
+Dedicated Redis | unix socket | empty bytes 1030040 native ceiling 3040264
+abrupt 1 allkeys-lru hits 63543 p99 us 62.481 requests/s 26870
+abrupt 1 monitor hits 68323 p99 us 116.272 requests/s 18674
+abrupt 1 allkeys-lfu hits 69048 p99 us 61.737 requests/s 27817
+abrupt 1 full hits 67594 p99 us 116.533 requests/s 18426
+abrupt 1 fixed hits 68323 p99 us 114.241 requests/s 19039
+LIVE COMPLETE 5

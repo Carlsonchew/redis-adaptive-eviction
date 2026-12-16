@@ -1,0 +1,10 @@
+{
+  "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "processor": "x86_64",
+  "memory": "MemTotal:        8121936 kB",
+  "empty": 1030040,
+  "limit": 3040264,
+  "redis": "Redis server v=7.0.15 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=9d5b9ad0902a17d6\n",
+  "client": "stdlib RESP2"
+}
