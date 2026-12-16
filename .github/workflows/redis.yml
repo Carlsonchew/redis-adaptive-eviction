@@ -1,0 +1,64 @@
+name: Redis validation
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and restore the original simulation records
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if test -f simulation.zip; then
+            echo '37db7a335badbf09bb61fb821e2eb4bee8ba7e94f856e36366f4de339a69ab7a  simulation.zip' | sha256sum -c -
+            unzip -q simulation.zip
+            git add results
+            test "$(git write-tree --prefix=results/)" = 6f4b7df7a50a9ae6423c2bc9965daa3d773e53e5
+            git rm simulation.zip
+            git commit -m 'Expand verified simulation archive into original 110 records'
+            git push origin HEAD:main
+          fi
+      - name: Install Redis and check reproducibility
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y redis-server
+          redis-server --version
+          python3 -m unittest discover -s tests -v
+          python3 verify.py
+      - name: Benchmark real Redis
+        run: |
+          set -eo pipefail
+          python3 live.py --smoke | tee smoke.log
+          python3 live.py | tee live.log
+          python3 live_report.py
+      - name: Capture results and execution logs
+        run: |
+          python3 - <<'PY'
+          import html, pathlib as p
+          logs=p.Path('live.log').read_text().splitlines()
+          s=p.Path('smoke.log').read_text()+'\n'+'\n'.join(logs[:5]+['...']+logs[-9:])
+          p.Path('redis-results/execution.html').write_text('<style>body{padding:30px;color:#163350}pre{font:20px/1.6 monospace}</style><h1>Redis validation | GitHub Actions run '+str(__import__('os').environ['GITHUB_RUN_ID'])+'</h1><pre>'+html.escape(s)+'</pre>')
+          PY
+          for page in report execution; do
+            google-chrome --headless --disable-gpu --window-size=1550,1200 --screenshot="$PWD/redis-results/$page.png" "file://$PWD/redis-results/$page.html"
+            test -s redis-results/$page.png
+          done
+          cp smoke.log live.log redis-results/
+          mkdir -p evidence/live
+          cp -r redis-results evidence/live/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT
+          git add evidence/live
+          git commit -m "Record verified Redis benchmarks and screenshots from run $GITHUB_RUN_ID"
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: redis-validation
+          path: |
+            redis-smoke/
+            redis-results/
+            smoke.log
+            live.log
