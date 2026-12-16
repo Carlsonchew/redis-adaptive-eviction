@@ -2,9 +2,9 @@
 
 Chew Kerzhen • SEG2102 • Individual research project
 
-**Evidence status.** Completed Python trace replay, analysis, automated tests and screenshots. The Linux Redis client and workflow are included but were **not executed against a Redis server** in this workspace. Do not cite trace timings as Redis throughput, or claim the live experiment is complete. No measured Redis latency, memory or CPU results are included. The study is not submission-ready until the live run succeeds, its evidence is included and the paper agrees with it.
+**Execution evidence** — [GitHub Actions run 49857408314](https://github.com/Carlsonchew/redis-adaptive-eviction/actions/runs/49857408314) passed 15 tests, five smoke configurations and 150 live runs on Ubuntu 24.04 with Redis 7.0.15 and Python 3.12.3. The benchmark processed 3 million warm-up and 15 million measured requests. See the [execution screenshot](evidence/live/49857408314-1/execution.png), [results screenshot](evidence/live/49857408314-1/report.png), [summary CSV](evidence/live/49857408314-1/summary.csv) and [raw evidence](evidence/live/49857408314-1/).
 
-## Main finding
+## Paired trace replay
 
 For ten paired seeds (101–110) and a cache of 5,000 keys, full WSA-HCE incurred **56.7 more misses** than the fixed hybrid, on average, during requests 60,001–70,000. All ten differences were positive. The paired percentile bootstrap interval is [28.90, 86.90] additional misses (10,000 resamples of seed pairs, RNG seed 2102). This is an approximate interval across simulated traces, not a production forecast. No tuning was used to replace the original endpoint.
 
@@ -80,7 +80,29 @@ To regenerate screenshots on Windows with a desktop, Tk support and Pillow 12.1 
     python -m pip install "Pillow>=12.1"
     python evidence_app.py
 
-## Live Redis validation still required
+## Live Redis results
+
+The table shows means over ten seeds for the abrupt workload. Hit rate and throughput cover all measured requests. Early misses cover the first 10,000 requests after the shift. The final column averages the ten per-run 99th percentiles.
+
+| Policy | Hit rate | Early misses | Requests/s | p99 (µs) |
+|---|---:|---:|---:|---:|
+| Fixed hybrid | 68.5243% | 3259.9 | 19120 | 114.38 |
+| Monitoring only | 68.5243% | 3259.9 | 18743 | 116.06 |
+| Full WSA-HCE | 67.9833% | 3316.6 | 18616 | 115.88 |
+| Redis allkeys-lru | 63.7578% | 3765.9 | 27024 | 61.88 |
+| Redis allkeys-lfu | 69.3029% | 3200.5 | 28019 | 61.23 |
+
+Native LFU had the highest mean hit rate and throughput in all three workloads. The fixed hybrid beat the adaptive hybrid on the primary endpoint. The 90 client-managed runs matched the replay on the same traces, so they provide implementation validation without increasing the independent sample size. The native policies managed roughly 4,887 keys under a byte limit. The Python clients held 5,000 keys and issued extra commands. Both differences affect interpretation of the deployment comparison. Timings vary with hardware and load.
+
+![Redis benchmark report](evidence/live/49857408314-1/report.png)
+
+## Verify the archived measurements
+
+From a clean checkout, run the audit with Python before generating fresh results. It checks the archived data against the replay and summary files without starting Redis.
+
+    python audit_live.py evidence/live/49857408314-1
+
+## Reproduce the server experiment
 
 In an isolated Linux environment with Redis Server 7 or newer available on PATH and CPython 3.11 or 3.12, run the following commands. On Ubuntu 24.04 the package is redis-server. The script creates its own temporary socket-only instances. It does not connect to an existing database or use an external service.
 
@@ -92,4 +114,4 @@ The smoke stage runs five configurations on development seed 1. The main stage s
 
 The runner uses a limited Redis ACL, single-key reads, constant-width keys and deterministic 256-byte payloads. It checks replies, resident sets, hit counts and replay agreement. The fixed, monitored and full clients use 5,000 slots under noeviction. Native allkeys-lru and allkeys-lfu use a byte ceiling calibrated with 5,000 reference values. These are deployment comparisons, not exactly equal slot budgets. The client measures service time without an external origin. Client RSS includes Python and logging arrays. See [Redis eviction](https://redis.io/docs/latest/develop/reference/eviction/), [INFO](https://redis.io/docs/latest/commands/info/) and [ACL](https://redis.io/docs/latest/operate/oss_and_stack/management/security/acl/).
 
-Alternatively, after publishing to GitHub, run **Actions → Redis validation → Run workflow**. The manual workflow runs the tests and both live phases on Ubuntu and attempts to capture the resulting report. Inspect the logs before accepting the artifact. Only after success, include the actual live logs, report, screenshot and a screenshot of the execution output in the repository. Incorporate verified numbers in the Word report and link the public repository. Never replace missing measurements with estimates.
+For a hosted run, open **Actions → Redis validation → Run workflow** on main. The workflow starts Redis on Ubuntu, runs the tests and experiments, captures browser screenshots of the execution log and report, then commits the evidence to main in a new directory under `evidence/live/`. Run the audit with that directory as its argument. Keep the run ID alongside any results cited in the paper.
