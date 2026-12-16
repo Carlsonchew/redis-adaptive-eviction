@@ -2,6 +2,12 @@
 
 Chew Kerzhen • SEG2102 • Individual research project
 
+## Execution screenshots
+
+**[Open the actual Python commands and Redis output](evidence/actions/04-command.jpg)** · **[See all 150 runs confirmed](evidence/actions/05-completion.jpg)**
+
+[All five original GitHub Actions screenshots](https://github.com/Carlsonchew/redis-adaptive-eviction/tree/main/evidence/actions) · [Test results](evidence/actions/03-tests.jpg) · [Live performance table](evidence/live/49857408314-1/report.png) · [Miss comparison graph](evidence/04_misses.png) · [Recovery graph](evidence/05_recovery.png)
+
 **Execution evidence** — [GitHub Actions run 49857408314](https://github.com/Carlsonchew/redis-adaptive-eviction/actions/runs/49857408314) passed 15 tests, five smoke configurations and 150 live runs on Ubuntu 24.04 with Redis 7.0.15 and Python 3.12.3. The benchmark processed 3 million warm-up and 15 million measured requests. See the [rendered log excerpts](evidence/live/49857408314-1/execution.png), [generated results report](evidence/live/49857408314-1/report.png), [summary CSV](evidence/live/49857408314-1/summary.csv) and [raw evidence](evidence/live/49857408314-1/).
 
 ## Direct GitHub Actions screenshots
